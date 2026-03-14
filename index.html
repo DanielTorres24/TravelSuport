@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Miami 2026 🌴</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ocean:#0077b6;--sky:#48cae4;--sand:#f4a261;--sunset:#e76f51;--palm:#2d6a4f;--light:#f0f9ff;--dark:#03045e;--card:rgba(255,255,255,0.97);--rain:#5e8bb5;--sun:#f9c74f;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+
+/* HERO */
+.hero{position:relative;width:100%;padding:52px 20px 44px;text-align:center;overflow:hidden;background:var(--dark);}
+.hero-svg-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-content{position:relative;z-index:1;}
+.hero-badge{display:inline-block;background:var(--sand);color:white;font-family:'Bebas Neue',sans-serif;font-size:0.72rem;letter-spacing:3px;padding:4px 16px;border-radius:20px;margin-bottom:12px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.6rem,18vw,5.5rem);color:white;letter-spacing:6px;line-height:1;text-shadow:0 4px 32px rgba(0,0,0,0.5);}
+.hero-sub{color:rgba(255,255,255,0.8);font-size:0.85rem;margin-top:8px;font-weight:300;}
+.hero-chips{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.hero-chip{background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.28);color:white;font-size:0.78rem;padding:5px 13px;border-radius:20px;}
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:1;}
+
+/* WEATHER STRIP */
+.weather-strip{background:white;border-bottom:1px solid #ddf0fb;padding:12px 16px 10px;max-width:540px;margin:0 auto;}
+.weather-title{font-size:0.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ocean);margin-bottom:10px;}
+.weather-days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.weather-days::-webkit-scrollbar{display:none;}
+.w-day{flex-shrink:0;border-radius:12px;padding:8px 10px;text-align:center;border:1.5px solid transparent;min-width:64px;}
+.w-day.rain{background:#edf4fb;border-color:#9ac5e0;}
+.w-day.sun{background:#fff9ed;border-color:#f9c74f;}
+.w-day.cloud{background:#f3f6f9;border-color:#c5d8e8;}
+.w-day-label{font-size:0.63rem;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;}
+.w-day-icon{font-size:1.4rem;margin:3px 0;}
+.w-day-temp{font-size:0.78rem;font-weight:600;color:var(--dark);}
+.w-day-desc{font-size:0.6rem;color:#777;margin-top:2px;line-height:1.2;}
+
+/* PROGRESS */
+.progress-wrap{background:white;padding:14px 20px 12px;text-align:center;border-bottom:1px solid #ddf0fb;max-width:540px;margin:0 auto;}
+.progress-label{font-size:0.68rem;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+.progress-track{background:#ddf0fb;border-radius:10px;height:8px;overflow:hidden;max-width:320px;margin:0 auto;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--ocean),var(--sky));border-radius:10px;transition:width 0.5s cubic-bezier(.4,0,.2,1);width:0%;}
+.progress-count{font-size:0.76rem;color:var(--ocean);font-weight:600;margin-top:6px;}
+
+/* MAIN */
+main{background:var(--light);padding:18px 14px 110px;max-width:540px;margin:0 auto;}
+
+/* DAY CARD */
+.day-card{background:var(--card);border-radius:20px;margin-bottom:14px;overflow:hidden;box-shadow:0 3px 18px rgba(0,119,182,0.08);border:1.5px solid rgba(72,202,228,0.2);}
+.day-card.today-card{border:2px solid var(--sunset);}
+.day-header{display:flex;align-items:center;padding:14px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;gap:12px;}
+.day-num{width:46px;height:46px;border-radius:13px;color:white;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.18);}
+.day-info{flex:1;min-width:0;}
+.day-date-line{font-size:0.68rem;color:var(--ocean);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.today-pill{background:var(--sunset);color:white;font-size:0.6rem;font-weight:700;padding:1px 7px;border-radius:8px;letter-spacing:1px;}
+.day-title{font-size:0.95rem;font-weight:600;color:var(--dark);margin-top:2px;}
+.day-wx{font-size:0.7rem;margin-top:3px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.day-dots{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap;}
+.dot{width:6px;height:6px;border-radius:50%;background:#c8e6f5;transition:background 0.25s;}
+.dot.done{background:var(--palm);}
+.chevron{color:var(--ocean);font-size:1.1rem;transition:transform 0.35s cubic-bezier(.4,0,.2,1);flex-shrink:0;}
+.day-card.open .chevron{transform:rotate(180deg);}
+
+/* DAY BODY */
+.day-body{max-height:0;overflow:hidden;transition:max-height 0.45s cubic-bezier(.4,0,.2,1);}
+.day-card.open .day-body{max-height:3500px;}
+.day-svg-banner{display:block;width:100%;}
+.day-inner{padding:4px 14px 14px;}
+
+/* WEATHER NOTICE */
+.wx-notice{border-radius:0 10px 10px 0;padding:8px 12px;margin-bottom:10px;font-size:0.78rem;display:flex;align-items:flex-start;gap:7px;}
+.wx-notice.info{background:#eef6fb;border-left:3px solid var(--sky);}
+.wx-notice.warn{background:#fff4e6;border-left:3px solid var(--sand);}
+.wx-notice.rain{background:#e8f3fb;border-left:3px solid var(--rain);}
+.wx-notice.good{background:#f0fff4;border-left:3px solid #52b788;}
+
+/* SUGGEST DAY BTN */
+.suggest-day-btn{width:100%;margin-bottom:10px;background:linear-gradient(90deg,#e8f4fd,#f0f9ff);border:1.5px dashed #9dd0ea;border-radius:12px;padding:9px 14px;color:var(--ocean);font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent;}
+
+/* ACTIVITY */
+.activity{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(72,202,228,0.12);align-items:flex-start;}
+.activity:last-child{border-bottom:none;}
+.activity.done{opacity:0.52;}
+.act-check{width:23px;height:23px;border-radius:7px;border:2px solid #b0d8f0;background:white;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;cursor:pointer;transition:all 0.2s;-webkit-tap-highlight-color:transparent;}
+.activity.done .act-check{background:var(--palm);border-color:var(--palm);}
+.act-check::after{content:'✓';color:white;font-size:0.72rem;font-weight:800;opacity:0;transform:scale(0.5);transition:all 0.18s;}
+.activity.done .act-check::after{opacity:1;transform:scale(1);}
+.act-body{flex:1;min-width:0;}
+.act-time{font-size:0.65rem;color:var(--ocean);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.act-title{font-size:0.88rem;font-weight:500;color:var(--dark);margin-top:1px;line-height:1.35;}
+.activity.done .act-title{text-decoration:line-through;color:#999;}
+.act-wx{display:inline-flex;align-items:center;gap:3px;font-size:0.68rem;padding:2px 7px;border-radius:8px;font-weight:500;margin-top:4px;}
+.act-wx.rain{background:#dbedf8;color:#2a6a9e;}
+.act-wx.sun{background:#fff3d0;color:#8a6200;}
+.act-wx.cloud{background:#e8eff4;color:#4a6275;}
+.act-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.act-link{display:inline-flex;align-items:center;gap:3px;background:#e4f2fc;color:var(--ocean);text-decoration:none;font-size:0.7rem;font-weight:600;padding:4px 9px;border-radius:9px;border:1px solid rgba(0,119,182,0.12);-webkit-tap-highlight-color:transparent;}
+.act-link:active{background:#c6e2f5;}
+.act-suggest{background:none;border:none;color:#aaa;font-size:0.69rem;cursor:pointer;padding:3px 6px;border-radius:6px;margin-top:3px;display:inline-flex;align-items:center;gap:3px;-webkit-tap-highlight-color:transparent;font-family:'DM Sans',sans-serif;}
+.act-suggest:active{background:#eee;}
+
+/* CRUISE CARD */
+.cruise-card{border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 30px rgba(3,4,94,0.25);}
+.cruise-svg{display:block;width:100%;}
+
+/* MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(3,4,94,0.55);backdrop-filter:blur(4px);z-index:200;align-items:flex-end;justify-content:center;}
+.modal-backdrop.show{display:flex;}
+.modal{background:white;border-radius:24px 24px 0 0;width:100%;max-width:540px;padding:24px 20px 40px;animation:slideUp 0.3s cubic-bezier(.4,0,.2,1);max-height:88vh;overflow-y:auto;}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:36px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 18px;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;color:var(--dark);margin-bottom:4px;}
+.modal-sub{font-size:0.8rem;color:#888;margin-bottom:14px;}
+.modal-ctx{background:var(--light);border-radius:10px;padding:10px 14px;font-size:0.78rem;color:var(--dark);margin-bottom:12px;border-left:3px solid var(--sky);}
+.modal-lbl{font-size:0.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ocean);margin-bottom:8px;margin-top:14px;}
+.scope-opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.scope-btn{padding:7px 14px;border-radius:10px;border:1.5px solid #c8e0ee;background:white;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;color:var(--ocean);cursor:pointer;transition:all 0.15s;-webkit-tap-highlight-color:transparent;}
+.scope-btn.active{background:var(--ocean);color:white;border-color:var(--ocean);}
+textarea{width:100%;border:1.5px solid #c8e0ee;border-radius:12px;padding:12px;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--dark);resize:none;outline:none;min-height:80px;transition:border 0.15s;}
+textarea:focus{border-color:var(--ocean);}
+.modal-send{width:100%;margin-top:14px;background:linear-gradient(90deg,var(--ocean),var(--sky));color:white;border:none;border-radius:14px;padding:14px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent;}
+.modal-send:disabled{opacity:0.6;}
+.modal-x{position:absolute;top:16px;right:18px;background:#eee;border:none;border-radius:50%;width:30px;height:30px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555;}
+.ai-resp{background:linear-gradient(135deg,#e8f4fd,#f0fcff);border:1.5px solid #9dd0ea;border-radius:14px;padding:14px;margin-top:12px;font-size:0.84rem;color:var(--dark);line-height:1.55;display:none;}
+.ai-resp.show{display:block;}
+.ai-lbl{font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ocean);margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.spinner{width:15px;height:15px;border:2px solid #9dd0ea;border-top-color:var(--ocean);border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* BOTTOM BAR */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddf0fb;padding:10px 16px 22px;display:flex;justify-content:center;gap:8px;z-index:100;box-shadow:0 -4px 20px rgba(0,119,182,0.1);}
+.btn-sec{background:#f0f5fa;color:var(--ocean);border:1.5px solid #c8e0ee;border-radius:12px;padding:9px 14px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.btn-pri{background:linear-gradient(90deg,var(--ocean),var(--sky));color:white;border:none;border-radius:12px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:1;max-width:170px;}
+.btn-ai{background:linear-gradient(90deg,var(--sand),var(--sunset));color:white;border:none;border-radius:12px;padding:9px 14px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.palm-div{text-align:center;font-size:1.2rem;margin:6px 0 14px;opacity:0.4;letter-spacing:10px;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<svg class="hero-svg-bg" viewBox="0 0 390 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="50%" stop-color="#0077b6"/><stop offset="100%" stop-color="#48cae4"/></linearGradient>
+    <radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f9e87f" stop-opacity="0.8"/><stop offset="100%" stop-color="#f9c74f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="390" height="280" fill="url(#hg)"/>
+  <circle cx="320" cy="68" r="55" fill="url(#sg)"/>
+  <circle cx="320" cy="68" r="22" fill="#f9e87f" opacity="0.9"/>
+  <ellipse cx="60" cy="50" rx="42" ry="14" fill="white" opacity="0.11"/>
+  <ellipse cx="90" cy="42" rx="28" ry="10" fill="white" opacity="0.09"/>
+  <ellipse cx="200" cy="38" rx="36" ry="12" fill="white" opacity="0.07"/>
+  <rect x="0" y="205" width="390" height="75" fill="#0096c7" opacity="0.55"/>
+  <path d="M0 210 Q60 198 120 210 Q180 222 240 210 Q300 198 390 210 L390 280 L0 280Z" fill="#00b4d8" opacity="0.45"/>
+  <path d="M0 222 Q70 212 140 222 Q210 232 280 222 Q340 214 390 222 L390 280 L0 280Z" fill="#48cae4" opacity="0.3"/>
+  <ellipse cx="195" cy="268" rx="250" ry="28" fill="#f4a261" opacity="0.4"/>
+  <rect x="28" y="162" width="18" height="48" rx="2" fill="#023e8a" opacity="0.68"/>
+  <rect x="50" y="142" width="22" height="68" rx="2" fill="#03045e" opacity="0.75"/>
+  <rect x="76" y="152" width="16" height="58" rx="2" fill="#023e8a" opacity="0.62"/>
+  <rect x="96" y="132" width="26" height="78" rx="2" fill="#03045e" opacity="0.78"/>
+  <rect x="126" y="156" width="14" height="54" rx="2" fill="#023e8a" opacity="0.58"/>
+  <rect x="144" y="146" width="20" height="64" rx="2" fill="#03045e" opacity="0.68"/>
+  <rect x="168" y="122" width="30" height="88" rx="3" fill="#023e8a" opacity="0.72"/>
+  <rect x="202" y="150" width="16" height="60" rx="2" fill="#03045e" opacity="0.62"/>
+  <rect x="222" y="140" width="22" height="70" rx="2" fill="#023e8a" opacity="0.68"/>
+  <rect x="248" y="156" width="14" height="54" rx="2" fill="#03045e" opacity="0.58"/>
+  <rect x="54" y="150" width="4" height="3" rx="1" fill="#48cae4" opacity="0.45"/>
+  <rect x="60" y="150" width="4" height="3" rx="1" fill="#90e0ef" opacity="0.38"/>
+  <rect x="172" y="130" width="4" height="4" rx="1" fill="#48cae4" opacity="0.48"/>
+  <rect x="180" y="130" width="4" height="4" rx="1" fill="#f9c74f" opacity="0.45"/>
+  <rect x="100" y="142" width="5" height="4" rx="1" fill="#48cae4" opacity="0.42"/>
+  <line x1="288" y1="232" x2="286" y2="178" stroke="#1a3c2a" stroke-width="3"/>
+  <path d="M286 181 Q268 168 258 175 Q270 175 278 185Z" fill="#2d6a4f" opacity="0.88"/>
+  <path d="M286 181 Q304 165 314 172 Q302 172 293 183Z" fill="#40916c" opacity="0.82"/>
+  <path d="M286 181 Q273 171 268 181 Q278 177 284 185Z" fill="#2d6a4f" opacity="0.78"/>
+  <line x1="353" y1="238" x2="350" y2="188" stroke="#1a3c2a" stroke-width="2.5"/>
+  <path d="M350 191 Q334 178 325 185 Q336 184 344 194Z" fill="#2d6a4f" opacity="0.82"/>
+  <path d="M350 191 Q366 176 375 183 Q364 182 356 192Z" fill="#40916c" opacity="0.78"/>
+</svg>
+<div class="hero-content">
+  <div class="hero-badge">✈ 17–21 MARÇO 2026</div>
+  <h1>MIAMI</h1>
+  <p class="hero-sub">O nosso guia de bolso para as férias perfeitas ☀️</p>
+  <div class="hero-chips">
+    <span class="hero-chip">👥 4 pessoas</span>
+    <span class="hero-chip">🏨 Brickell</span>
+    <span class="hero-chip">🚢 MSC World America</span>
+  </div>
+</div>
+<svg class="hero-wave" viewBox="0 0 390 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0 28 L0 14 Q97 0 195 14 Q293 28 390 14 L390 28Z" fill="#f0f9ff"/>
+</svg>
+</div>
+
+<!-- WEATHER STRIP -->
+<div class="weather-strip">
+  <div class="weather-title">☁ Previsão Meteorológica – Miami Março 2026</div>
+  <div class="weather-days">
+    <div class="w-day rain"><div class="w-day-label">TER 17</div><div class="w-day-icon">🌦️</div><div class="w-day-temp">24–27°C</div><div class="w-day-desc">Aguaceiros possíveis à tarde</div></div>
+    <div class="w-day cloud"><div class="w-day-label">QUA 18</div><div class="w-day-icon">⛅</div><div class="w-day-temp">23–26°C</div><div class="w-day-desc">Nublado e ventoso</div></div>
+    <div class="w-day sun"><div class="w-day-label">QUI 19</div><div class="w-day-icon">☀️</div><div class="w-day-temp">24–27°C</div><div class="w-day-desc">Sol, ótimo para sair</div></div>
+    <div class="w-day sun"><div class="w-day-label">SEX 20</div><div class="w-day-icon">🌤️</div><div class="w-day-temp">25–28°C</div><div class="w-day-desc">Perfeito para o yacht!</div></div>
+    <div class="w-day sun"><div class="w-day-label">SÁB 21</div><div class="w-day-icon">☀️</div><div class="w-day-temp">24–27°C</div><div class="w-day-desc">Bom tempo, embarque</div></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-label">Progresso da viagem</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-count" id="progressCount">Nenhuma atividade concluída ainda</div>
+</div>
+
+<main>
+
+<!-- DAY 17 -->
+<div class="day-card" id="day1">
+  <div class="day-header" onclick="toggleDay('day1')">
+    <div class="day-num" style="background:linear-gradient(135deg,#0096c7,#48cae4)">17</div>
+    <div class="day-info">
+      <div class="day-date-line">Ter, 17 Mar <span id="tp-day1"></span></div>
+      <div class="day-title">Chegada + Brickell 🌆</div>
+      <div class="day-wx">🌦️ <span style="color:#5e8bb5;font-size:0.7rem">Aguaceiros possíveis à tarde · 24–27°C</span></div>
+      <div class="day-dots" id="dots-day1"></div>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <svg class="day-svg-banner" viewBox="0 0 390 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="d1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e76f51"/><stop offset="60%" stop-color="#f4a261"/><stop offset="100%" stop-color="#ffd166"/></linearGradient></defs>
+      <rect width="390" height="90" fill="url(#d1g)"/>
+      <circle cx="195" cy="36" r="26" fill="#ffd166" opacity="0.82"/>
+      <rect x="10" y="28" width="20" height="62" rx="2" fill="#c1440e" opacity="0.58"/>
+      <rect x="34" y="12" width="25" height="78" rx="2" fill="#a8360a" opacity="0.65"/>
+      <rect x="63" y="22" width="18" height="68" rx="2" fill="#c1440e" opacity="0.52"/>
+      <rect x="85" y="8" width="30" height="82" rx="3" fill="#a8360a" opacity="0.7"/>
+      <rect x="119" y="25" width="16" height="65" rx="2" fill="#c1440e" opacity="0.5"/>
+      <rect x="139" y="16" width="22" height="74" rx="2" fill="#a8360a" opacity="0.6"/>
+      <rect x="166" y="5" width="34" height="85" rx="3" fill="#8c2d04" opacity="0.72"/>
+      <rect x="204" y="20" width="18" height="70" rx="2" fill="#c1440e" opacity="0.52"/>
+      <rect x="226" y="12" width="24" height="78" rx="2" fill="#a8360a" opacity="0.62"/>
+      <rect x="254" y="28" width="16" height="62" rx="2" fill="#c1440e" opacity="0.5"/>
+      <rect x="274" y="16" width="20" height="74" rx="2" fill="#a8360a" opacity="0.58"/>
+      <rect x="300" y="32" width="14" height="58" rx="2" fill="#c1440e" opacity="0.48"/>
+      <rect x="318" y="18" width="22" height="72" rx="2" fill="#8c2d04" opacity="0.62"/>
+      <rect x="345" y="28" width="16" height="62" rx="2" fill="#c1440e" opacity="0.48"/>
+      <path d="M0 72 Q80 62 160 72 Q240 82 320 72 Q360 66 390 72 L390 90 L0 90Z" fill="#f4a261" opacity="0.45"/>
+    </svg>
+    <div class="day-inner">
+      <div class="wx-notice rain">🌦️ <span><strong>Atenção:</strong> Aguaceiros possíveis no fim da tarde. Guarda-chuva recomendado para o passeio e rooftop.</span></div>
+      <button class="suggest-day-btn" onclick="openSuggest('dia','day1','Dia 17 – Chegada + Brickell')">✨ Sugerir alternativa para este dia</button>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day1">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">15:55</div>
+          <div class="act-title">✈️ Chegada ao Aeroporto de Miami (MIA)</div>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Miami+International+Airport" target="_blank">📍 Google Maps</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day1">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">16:30</div>
+          <div class="act-title">🏨 Transporte + Check-in em Brickell</div>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Brickell+Miami" target="_blank">📍 Brickell</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day1">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">17:30 – 19:00</div>
+          <div class="act-title">🛍️ Passeio em Brickell City Centre</div>
+          <span class="act-wx cloud">⛅ Nublado – possível chuva leve</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Brickell+City+Centre" target="_blank">📍 Maps</a><a class="act-link" href="https://www.brickellcitycentre.com" target="_blank">🌐 Website</a></div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day1','Passeio Brickell City Centre 17:30–19:00')">✨ Sugerir alternativa</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day1">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">19:30 – 21:00</div>
+          <div class="act-title">🍽️ Jantar perto do hotel</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day1','Jantar Dia 17 perto de Brickell')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day1">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">21:00 – 22:30</div>
+          <div class="act-title">🍹 Drinks no Rooftop Sugar Miami</div>
+          <span class="act-wx rain">🌦️ Confirmar tempo antes de subir</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Sugar+Bar+Miami+EAST+Hotel" target="_blank">📍 Maps</a><a class="act-link" href="https://www.east-miami.com/eat-drink/sugar" target="_blank">🌐 Sugar Miami</a></div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day1','Drinks rooftop Sugar Miami 21:00')">✨ Sugerir alternativa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 18 -->
+<div class="day-card" id="day2">
+  <div class="day-header" onclick="toggleDay('day2')">
+    <div class="day-num" style="background:linear-gradient(135deg,#5e8bb5,#94b4c8)">18</div>
+    <div class="day-info">
+      <div class="day-date-line">Qua, 18 Mar <span id="tp-day2"></span></div>
+      <div class="day-title">Praia + Wynwood Indoor 🌊</div>
+      <div class="day-wx">⛅ <span style="color:#5e8bb5;font-size:0.7rem">Nublado e ventoso · 23–26°C</span></div>
+      <div class="day-dots" id="dots-day2"></div>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <svg class="day-svg-banner" viewBox="0 0 390 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="d2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5e8bb5"/><stop offset="100%" stop-color="#90b4cc"/></linearGradient></defs>
+      <rect width="390" height="90" fill="url(#d2g)"/>
+      <ellipse cx="80" cy="28" rx="55" ry="18" fill="white" opacity="0.32"/>
+      <ellipse cx="120" cy="20" rx="40" ry="13" fill="white" opacity="0.28"/>
+      <ellipse cx="260" cy="22" rx="60" ry="20" fill="white" opacity="0.28"/>
+      <ellipse cx="310" cy="15" rx="40" ry="13" fill="white" opacity="0.22"/>
+      <rect x="0" y="62" width="390" height="28" fill="#0096c7" opacity="0.52"/>
+      <path d="M0 65 Q50 57 100 65 Q150 73 200 65 Q250 57 300 65 Q350 73 390 65 L390 90 L0 90Z" fill="#48cae4" opacity="0.42"/>
+      <ellipse cx="195" cy="88" rx="260" ry="16" fill="#f4d58d" opacity="0.55"/>
+      <path d="M20 72 Q50 67 80 72" stroke="white" stroke-width="1.5" fill="none" opacity="0.35"/>
+      <path d="M150 69 Q180 64 210 69" stroke="white" stroke-width="1.5" fill="none" opacity="0.35"/>
+      <rect x="140" y="18" width="30" height="72" rx="4" fill="#e8d5b7" opacity="0.68"/>
+      <rect x="148" y="12" width="14" height="18" rx="2" fill="#d4b896" opacity="0.68"/>
+      <rect x="155" y="7" width="6" height="9" rx="1" fill="#c4a882" opacity="0.68"/>
+      <rect x="145" y="32" width="6" height="5" rx="1" fill="#5e8bb5" opacity="0.55"/>
+      <rect x="155" y="32" width="6" height="5" rx="1" fill="#5e8bb5" opacity="0.55"/>
+      <line x1="70" y1="88" x2="70" y2="60" stroke="#e76f51" stroke-width="1.5"/>
+      <path d="M48 62 Q70 50 92 62Z" fill="#e76f51" opacity="0.78"/>
+      <line x1="310" y1="88" x2="310" y2="60" stroke="#f4a261" stroke-width="1.5"/>
+      <path d="M289 62 Q310 50 331 62Z" fill="#f4a261" opacity="0.78"/>
+    </svg>
+    <div class="day-inner">
+      <div class="wx-notice warn">⛅ <span><strong>Dia nublado e ventoso.</strong> Praia pode ser desconfortável – plano B com Bayside Marketplace ou Wynwood indoor.</span></div>
+      <button class="suggest-day-btn" onclick="openSuggest('dia','day2','Dia 18 – Praia/Wynwood Indoor')">✨ Sugerir alternativa para este dia</button>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day2">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">08:30 – 09:30</div>
+          <div class="act-title">☕ Pequeno-almoço</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day2','Pequeno-almoço dia 18 em Miami')">✨ Sugerir café</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day2">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">10:00 – 13:00</div>
+          <div class="act-title">🏖️ South Beach / Ocean Drive<br><em style="font-size:0.76rem;color:#888">ou Bayside Marketplace se chover</em></div>
+          <span class="act-wx cloud">⛅ Nublado, ventos ~19 km/h</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=South+Beach+Miami" target="_blank">📍 South Beach</a><a class="act-link" href="https://maps.google.com/?q=Bayside+Marketplace+Miami" target="_blank">🏬 Bayside</a></div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day2','South Beach / Bayside 10:00–13:00 dia nublado')">✨ Sugerir alternativa</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day2">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">13:00 – 14:00</div>
+          <div class="act-title">🍽️ Almoço</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day2','Almoço dia 18 Miami')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day2">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">14:30 – 17:30</div>
+          <div class="act-title">🎨 Wynwood Walls indoor ou descanso</div>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Wynwood+Walls+Miami" target="_blank">📍 Maps</a><a class="act-link" href="https://www.wynwoodwalls.com" target="_blank">🌐 Wynwood</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day2">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">18:00 – 20:00</div>
+          <div class="act-title">🍴 Jantar antecipado</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day2','Jantar dia 18 Miami')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 19 -->
+<div class="day-card" id="day3">
+  <div class="day-header" onclick="toggleDay('day3')">
+    <div class="day-num" style="background:linear-gradient(135deg,#f4a261,#e76f51)">19</div>
+    <div class="day-info">
+      <div class="day-date-line">Qui, 19 Mar <span id="tp-day3"></span></div>
+      <div class="day-title">Wynwood + Arte Urbana 🎨</div>
+      <div class="day-wx">☀️ <span style="color:#b36a00;font-size:0.7rem">Sol e nuvens esparsas · 24–27°C</span></div>
+      <div class="day-dots" id="dots-day3"></div>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <svg class="day-svg-banner" viewBox="0 0 390 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="390" height="90" fill="#1e1e2e"/>
+      <rect x="0" y="0" width="90" height="90" fill="#1a2e1a"/>
+      <circle cx="45" cy="40" r="24" fill="#40916c" opacity="0.88"/>
+      <path d="M28 40 L45 20 L62 40 L45 60Z" fill="#74c69d" opacity="0.7"/>
+      <rect x="94" y="0" width="90" height="90" fill="#1a1a2e"/>
+      <circle cx="139" cy="22" r="18" fill="#e76f51" opacity="0.8"/>
+      <path d="M105 68 Q139 44 173 68" stroke="#f4a261" stroke-width="3" fill="none" opacity="0.8"/>
+      <circle cx="122" cy="66" r="7" fill="#ffd166" opacity="0.7"/>
+      <rect x="188" y="0" width="80" height="90" fill="#0d1b2a"/>
+      <rect x="200" y="12" width="56" height="50" rx="3" fill="#1b4965" opacity="0.7"/>
+      <path d="M200 40 L240 18 L280 40" stroke="#48cae4" stroke-width="2" fill="none" opacity="0.8"/>
+      <circle cx="228" cy="52" r="13" fill="#0096c7" opacity="0.58"/>
+      <rect x="272" y="0" width="118" height="90" fill="#2d1b2e"/>
+      <path d="M280 80 L318 12 L356 28 L390 5 L390 90Z" fill="#9b2226" opacity="0.48"/>
+      <circle cx="338" cy="32" r="22" fill="#e63946" opacity="0.48"/>
+      <circle cx="80" cy="82" r="5" fill="#111"/>
+      <rect x="78" y="86" width="4" height="6" rx="1" fill="#111"/>
+      <circle cx="200" cy="81" r="5" fill="#222"/>
+      <rect x="198" y="85" width="4" height="7" rx="1" fill="#222"/>
+    </svg>
+    <div class="day-inner">
+      <div class="wx-notice good">☀️ <span><strong>Ótimo dia para exterior!</strong> Sol com 24–27°C. Perfeito para explorar os murais de Wynwood e passear no Riverwalk.</span></div>
+      <button class="suggest-day-btn" onclick="openSuggest('dia','day3','Dia 19 – Wynwood + Arte Urbana')">✨ Sugerir alternativa para este dia</button>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">09:00 – 10:00</div>
+          <div class="act-title">☕ Pequeno-almoço em Wynwood</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day3','Pequeno-almoço em Wynwood Miami')">✨ Sugerir café</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">10:00 – 13:00</div>
+          <div class="act-title">🖼️ Explorar Wynwood Walls + murais</div>
+          <span class="act-wx sun">☀️ Ótimo para fotos ao ar livre</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Wynwood+Walls+Miami" target="_blank">📍 Maps</a><a class="act-link" href="https://www.wynwoodwalls.com" target="_blank">🌐 Website</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">13:00 – 14:00</div>
+          <div class="act-title">🍽️ Almoço em Wynwood</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day3','Almoço em Wynwood Miami')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">14:30 – 17:30</div>
+          <div class="act-title">🛍️ Shopping Brickell City Centre ou descanso</div>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Brickell+City+Centre" target="_blank">📍 Maps</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">17:30 – 19:00</div>
+          <div class="act-title">🌅 Passeio pelo Miami Riverwalk</div>
+          <span class="act-wx sun">🌤️ Tarde agradável para caminhar</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=Miami+Riverwalk" target="_blank">📍 Maps</a></div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day3','Miami Riverwalk 17:30 dia 19')">✨ Sugerir alternativa</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day3">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">19:00 – 21:00</div>
+          <div class="act-title">🍴 Jantar</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day3','Jantar dia 19 Miami')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 20 -->
+<div class="day-card" id="day4">
+  <div class="day-header" onclick="toggleDay('day4')">
+    <div class="day-num" style="background:linear-gradient(135deg,#0077b6,#00b4d8)">20</div>
+    <div class="day-info">
+      <div class="day-date-line">Sex, 20 Mar <span id="tp-day4"></span></div>
+      <div class="day-title">Yacht Privado + Praia ⛵</div>
+      <div class="day-wx">🌤️ <span style="color:#b36a00;font-size:0.7rem">Sol e nuvens esparsas · 25–28°C — Perfeito para o yacht!</span></div>
+      <div class="day-dots" id="dots-day4"></div>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <svg class="day-svg-banner" viewBox="0 0 390 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="d4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0077b6"/><stop offset="100%" stop-color="#48cae4"/></linearGradient>
+        <linearGradient id="d4sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0096c7"/><stop offset="100%" stop-color="#023e8a"/></linearGradient>
+      </defs>
+      <rect width="390" height="90" fill="url(#d4sky)"/>
+      <circle cx="340" cy="20" r="18" fill="#f9e87f" opacity="0.9"/>
+      <ellipse cx="80" cy="18" rx="40" ry="12" fill="white" opacity="0.18"/>
+      <ellipse cx="200" cy="12" rx="35" ry="10" fill="white" opacity="0.14"/>
+      <rect x="0" y="58" width="390" height="32" fill="url(#d4sea)"/>
+      <path d="M0 60 Q80 52 160 60 Q240 68 320 60 Q360 56 390 60 L390 90 L0 90Z" fill="#0096c7" opacity="0.45"/>
+      <path d="M130 66 L260 66 L268 78 L122 78Z" fill="white" opacity="0.92"/>
+      <rect x="160" y="52" width="5" height="20" rx="1" fill="#ddd"/>
+      <path d="M163 52 L163 66 L208 66Z" fill="white" opacity="0.9"/>
+      <path d="M163 52 L163 66 L132 66Z" fill="#e8e8e8" opacity="0.85"/>
+      <rect x="164" y="52" width="8" height="5" rx="1" fill="#e76f51" opacity="0.9"/>
+      <path d="M122 81 Q80 88 40 86" stroke="white" stroke-width="1.2" fill="none" opacity="0.32"/>
+      <path d="M268 81 Q308 88 348 86" stroke="white" stroke-width="1.2" fill="none" opacity="0.32"/>
+      <rect x="30" y="60" width="8" height="14" rx="1" fill="#023e8a" opacity="0.28"/>
+      <rect x="42" y="54" width="10" height="18" rx="1" fill="#023e8a" opacity="0.32"/>
+      <rect x="300" y="56" width="12" height="20" rx="1" fill="#023e8a" opacity="0.28"/>
+      <rect x="316" y="60" width="8" height="14" rx="1" fill="#023e8a" opacity="0.26"/>
+    </svg>
+    <div class="day-inner">
+      <div class="wx-notice good">🌤️ <span><strong>Dia ideal para o yacht!</strong> 25–28°C, ventos suaves, sem chuva. Condições excelentes para navegar pelo skyline de Miami.</span></div>
+      <button class="suggest-day-btn" onclick="openSuggest('dia','day4','Dia 20 – Yacht + Praia')">✨ Sugerir alternativa para este dia</button>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">08:30 – 09:30</div>
+          <div class="act-title">☕ Pequeno-almoço</div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">09:30 – 12:00</div>
+          <div class="act-title">🏖️ Praia / South Beach</div>
+          <span class="act-wx sun">☀️ 25°C, mar ~24°C — ótimo para nadar</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=South+Beach+Miami" target="_blank">📍 Maps</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">12:30 – 14:00</div>
+          <div class="act-title">🍽️ Almoço</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day4','Almoço dia 20 Miami perto de South Beach')">✨ Sugerir restaurante</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">14:30 – 17:30</div>
+          <div class="act-title">🥂 Private Yacht – Champagne &amp; Skyline Cruise</div>
+          <span class="act-wx sun">🌤️ Perfeito – ventos suaves, sem chuva</span>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=PortMiami" target="_blank">📍 PortMiami</a><a class="act-link" href="https://www.viator.com/Miami/d659-ttd" target="_blank">🛥️ Viator Miami</a></div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day4','Private Yacht Champagne Cruise 14:30–17:30')">✨ Sugerir alternativa</button>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">18:00 – 19:30</div>
+          <div class="act-title">🏨 Regresso ao hotel / descanso</div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day4">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">20:00 – 21:30</div>
+          <div class="act-title">🌟 Último jantar em Miami</div>
+          <button class="act-suggest" onclick="openSuggest('tarefa','day4','Último jantar especial em Miami dia 20')">✨ Sugerir restaurante especial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 21 -->
+<div class="day-card" id="day5">
+  <div class="day-header" onclick="toggleDay('day5')">
+    <div class="day-num" style="background:linear-gradient(135deg,#03045e,#0077b6)">21</div>
+    <div class="day-info">
+      <div class="day-date-line">Sáb, 21 Mar <span id="tp-day5"></span></div>
+      <div class="day-title">Embarque MSC World America 🚢</div>
+      <div class="day-wx">☀️ <span style="color:#b36a00;font-size:0.7rem">Sol, 24–27°C · Ótimo dia para embarcar!</span></div>
+      <div class="day-dots" id="dots-day5"></div>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <svg class="day-svg-banner" viewBox="0 0 390 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="d5g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0096c7"/></linearGradient></defs>
+      <rect width="390" height="90" fill="url(#d5g)"/>
+      <circle cx="50" cy="22" r="18" fill="#f9e87f" opacity="0.85"/>
+      <rect x="58" y="50" width="274" height="26" rx="4" fill="white" opacity="0.94"/>
+      <rect x="68" y="36" width="224" height="16" rx="3" fill="#e8e8e8" opacity="0.9"/>
+      <rect x="78" y="26" width="104" height="12" rx="2" fill="#ddd" opacity="0.85"/>
+      <rect x="128" y="16" width="16" height="13" rx="2" fill="#c8c8c8" opacity="0.9"/>
+      <rect x="153" y="20" width="12" height="10" rx="2" fill="#bbb" opacity="0.85"/>
+      <ellipse cx="136" cy="12" rx="8" ry="5" fill="white" opacity="0.28"/>
+      <rect x="78" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.68"/>
+      <rect x="88" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.68"/>
+      <rect x="98" y="54" width="5" height="4" rx="1" fill="#90e0ef" opacity="0.58"/>
+      <rect x="108" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.68"/>
+      <rect x="196" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.68"/>
+      <rect x="206" y="54" width="5" height="4" rx="1" fill="#90e0ef" opacity="0.58"/>
+      <rect x="216" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.68"/>
+      <rect x="286" y="54" width="5" height="4" rx="1" fill="#48cae4" opacity="0.58"/>
+      <rect x="0" y="75" width="390" height="15" fill="#0096c7" opacity="0.48"/>
+      <path d="M0 75 Q40 69 80 75 Q120 81 160 75 Q200 69 240 75 Q280 81 320 75 Q360 69 390 75 L390 90 L0 90Z" fill="#48cae4" opacity="0.38"/>
+      <text x="175" y="44" font-size="7" fill="#0077b6" font-family="sans-serif" font-weight="bold" opacity="0.58">MSC</text>
+    </svg>
+    <div class="day-inner">
+      <div class="wx-notice good">☀️ <span><strong>Bom tempo para embarcar!</strong> Sol e 24–27°C. O dia mais movimentado – tenham tudo preparado na véspera!</span></div>
+      <button class="suggest-day-btn" onclick="openSuggest('dia','day5','Dia 21 – Embarque MSC World America')">✨ Sugerir atividade extra antes do embarque</button>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day5">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">08:30 – 09:00</div>
+          <div class="act-title">☕ Pequeno-almoço + Check-out</div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day5">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">09:00 – 10:00</div>
+          <div class="act-title">🚌 Transporte para PortMiami</div>
+          <div class="act-links"><a class="act-link" href="https://maps.google.com/?q=PortMiami+Terminal" target="_blank">📍 PortMiami</a></div>
+        </div>
+      </div>
+      <div class="activity" onclick="toggleActivity(this)" data-day="day5">
+        <div class="act-check"></div>
+        <div class="act-body">
+          <div class="act-time">11:00 – 12:00</div>
+          <div class="act-title">🛳️ Check-in no MSC World America</div>
+          <span class="act-wx sun">☀️ Boa visibilidade para ver o navio</span>
+          <div class="act-links"><a class="act-link" href="https://www.msccruises.com/en-gl/Ships/MSC-World-America" target="_blank">🌐 MSC World America</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="palm-div">🌴 🌊 🌴</div>
+
+<!-- CRUISE CARD -->
+<div class="cruise-card">
+  <svg class="cruise-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs>
+    <rect width="360" height="110" fill="url(#cg)" rx="20"/>
+    <circle cx="310" cy="28" r="40" fill="#48cae4" opacity="0.07"/>
+    <path d="M0 85 Q90 70 180 85 Q270 100 360 85 L360 110 L0 110Z" fill="#48cae4" opacity="0.1"/>
+    <text x="180" y="42" font-family="'Bebas Neue',Arial,sans-serif" font-size="28" fill="white" text-anchor="middle" letter-spacing="4" opacity="0.95">MSC WORLD AMERICA</text>
+    <text x="180" y="65" font-family="Arial,sans-serif" font-size="11" fill="white" text-anchor="middle" opacity="0.75">🚢 A aventura continua no mar · Partida 21 Março 2026</text>
+    <text x="180" y="85" font-family="Arial,sans-serif" font-size="10" fill="white" text-anchor="middle" opacity="0.55">⚓ Bons ventos para todos!</text>
+  </svg>
+</div>
+
+</main>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <button class="btn-sec" onclick="resetAll()">↺ Reset</button>
+  <button class="btn-pri" onclick="expandToday()">📅 Hoje</button>
+  <button class="btn-ai" onclick="openSuggest('roteiro','','Roteiro completo Miami 17–21 Março 2026')">✨ Sugerir mudança</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeOutside(event)">
+  <div class="modal" id="modal" style="position:relative">
+    <div class="modal-handle"></div>
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="mTitle">SUGERIR MUDANÇA</div>
+    <div class="modal-sub" id="mSub">Diz-nos o que queres mudar</div>
+    <div class="modal-ctx" id="mCtx" style="display:none"></div>
+    <div class="modal-lbl">ÂMBITO</div>
+    <div class="scope-opts">
+      <button class="scope-btn active" onclick="setScope(this,'tarefa')">📌 Esta tarefa</button>
+      <button class="scope-btn" onclick="setScope(this,'dia')">📅 Este dia</button>
+      <button class="scope-btn" onclick="setScope(this,'roteiro')">🗺️ Roteiro todo</button>
+    </div>
+    <div class="modal-lbl">O QUE PRETENDES?</div>
+    <textarea id="mNote" rows="3" placeholder="Ex: algo mais relaxado, comida italiana, está muito calor..."></textarea>
+    <button class="modal-send" id="mSend" onclick="sendAI()">✨ Obter sugestões da IA</button>
+    <div class="ai-resp" id="aiResp">
+      <div class="ai-lbl" id="aiLbl">🤖 A pensar...</div>
+      <div id="aiTxt"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS=['day1','day2','day3','day4','day5'];
+const DAY_DATES={day1:'2026-03-17',day2:'2026-03-18',day3:'2026-03-19',day4:'2026-03-20',day5:'2026-03-21'};
+const SK='miami2026_v3';
+let done={};
+let mScope='tarefa';
+let mCtxStr='';
+
+window.addEventListener('DOMContentLoaded',()=>{
+  try{done=JSON.parse(localStorage.getItem(SK)||'{}');}catch{done={};}
+  document.querySelectorAll('.activity').forEach(el=>{
+    const d=el.dataset.day;
+    const acts=[...document.querySelectorAll(`.activity[data-day="${d}"]`)];
+    if(done[`${d}-${acts.indexOf(el)}`])el.classList.add('done');
+  });
+  updateProgress();renderDots();markToday();
+  const today=new Date().toISOString().slice(0,10);
+  for(const[id,dt]of Object.entries(DAY_DATES)){
+    if(dt===today){document.getElementById(id).classList.add('open');break;}
+  }
+});
+
+function toggleDay(id){
+  const open=document.getElementById(id).classList.contains('open');
+  DAYS.forEach(d=>document.getElementById(d).classList.remove('open'));
+  if(!open)document.getElementById(id).classList.add('open');
+}
+
+function toggleActivity(el){
+  if(event&&(event.target.tagName==='A'||event.target.closest('.act-suggest')))return;
+  const d=el.dataset.day;
+  const acts=[...document.querySelectorAll(`.activity[data-day="${d}"]`)];
+  const k=`${d}-${acts.indexOf(el)}`;
+  el.classList.toggle('done');
+  done[k]=el.classList.contains('done');
+  try{localStorage.setItem(SK,JSON.stringify(done));}catch{}
+  updateProgress();renderDots();
+}
+
+function updateProgress(){
+  const all=document.querySelectorAll('.activity');
+  const dc=document.querySelectorAll('.activity.done').length;
+  const pct=all.length?Math.round(dc/all.length*100):0;
+  document.getElementById('progressFill').style.width=pct+'%';
+  const el=document.getElementById('progressCount');
+  if(dc===0)el.textContent='Nenhuma atividade concluída ainda';
+  else if(dc===all.length)el.textContent='🎉 Roteiro completo! Boa viagem!';
+  else el.textContent=`${dc} de ${all.length} atividades concluídas (${pct}%)`;
+}
+
+function renderDots(){
+  DAYS.forEach(id=>{
+    const acts=document.querySelectorAll(`.activity[data-day="${id}"]`);
+    const c=document.getElementById(`dots-${id}`);
+    if(!c)return;c.innerHTML='';
+    acts.forEach(a=>{const d=document.createElement('div');d.className='dot'+(a.classList.contains('done')?' done':'');c.appendChild(d);});
+  });
+}
+
+function markToday(){
+  const today=new Date().toISOString().slice(0,10);
+  for(const[id,dt]of Object.entries(DAY_DATES)){
+    if(dt===today){
+      document.getElementById(id).classList.add('today-card');
+      const p=document.getElementById(`tp-${id}`);
+      if(p){p.className='today-pill';p.textContent='HOJE';}
+    }
+  }
+}
+
+function expandToday(){
+  const today=new Date().toISOString().slice(0,10);
+  let t='day1';
+  for(const[id,dt]of Object.entries(DAY_DATES)){if(dt===today){t=id;break;}}
+  DAYS.forEach(d=>document.getElementById(d).classList.remove('open'));
+  document.getElementById(t).classList.add('open');
+  setTimeout(()=>document.getElementById(t).scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+
+function resetAll(){
+  if(!confirm('Repor todas as atividades?'))return;
+  done={};
+  try{localStorage.setItem(SK,JSON.stringify(done));}catch{}
+  document.querySelectorAll('.activity.done').forEach(el=>el.classList.remove('done'));
+  updateProgress();renderDots();
+}
+
+function openSuggest(scope,dayId,ctx){
+  event&&event.stopPropagation();
+  mScope=scope;mCtxStr=ctx;
+  document.getElementById('mTitle').textContent=scope==='tarefa'?'✨ SUGERIR ALTERNATIVA':scope==='dia'?'✨ SUGERIR DIA DIFERENTE':'✨ SUGERIR MUDANÇA AO ROTEIRO';
+  document.getElementById('mSub').textContent=scope==='roteiro'?'Partilha o que gostarias de mudar no roteiro todo':`Âmbito: ${ctx}`;
+  const ctxEl=document.getElementById('mCtx');
+  if(scope!=='roteiro'){ctxEl.style.display='block';ctxEl.innerHTML=`<strong>📍</strong> ${ctx}<br><em style="font-size:0.73rem;color:#999">Base em Brickell · 4 pessoas · 17–21 Mar 2026</em>`;}
+  else ctxEl.style.display='none';
+  document.querySelectorAll('.scope-btn').forEach(b=>b.classList.remove('active'));
+  const map={tarefa:0,dia:1,roteiro:2};
+  document.querySelectorAll('.scope-btn')[map[scope]]?.classList.add('active');
+  document.getElementById('mNote').value='';
+  document.getElementById('aiResp').className='ai-resp';
+  document.getElementById('aiTxt').innerHTML='';
+  document.getElementById('mSend').disabled=false;
+  document.getElementById('mSend').innerHTML='✨ Obter sugestões da IA';
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+
+function setScope(btn,s){
+  mScope=s;
+  document.querySelectorAll('.scope-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');}
+function closeOutside(e){if(e.target===document.getElementById('modalBackdrop'))closeModal();}
+
+async function sendAI(){
+  const note=document.getElementById('mNote').value.trim();
+  const btn=document.getElementById('mSend');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> A pensar...';
+  const aiEl=document.getElementById('aiResp');
+  const aiLbl=document.getElementById('aiLbl');
+  const aiTxt=document.getElementById('aiTxt');
+  aiEl.className='ai-resp show';
+  aiLbl.innerHTML='<span class="spinner"></span> IA a gerar sugestões...';
+  aiTxt.innerHTML='';
+
+  const scopeMap={tarefa:'uma tarefa específica',dia:'um dia inteiro',roteiro:'o roteiro completo'};
+  const prompt=`És um especialista em viagens a Miami. Um grupo de 4 pessoas visita Miami de 17 a 21 de Março de 2026, base em Brickell, depois embarcam no MSC World America.
+
+Contexto (âmbito: ${scopeMap[mScope]}): ${mCtxStr}
+${note?`\nPreferência/motivo do grupo: "${note}"`:''}
+
+Previsão meteorológica:
+- Dia 17 (Ter): 🌦️ Aguaceiros à tarde, 24-27°C
+- Dia 18 (Qua): ⛅ Nublado e ventoso, 23-26°C  
+- Dia 19 (Qui): ☀️ Sol, 24-27°C
+- Dia 20 (Sex): 🌤️ Sol e nuvens, 25-28°C (perfeito para yacht)
+- Dia 21 (Sáb): ☀️ Sol, 24-27°C (dia de embarque)
+
+Dá 2-3 sugestões práticas e entusiasmantes em português de Portugal. Para cada: nome, breve descrição, horário e razão de ser boa opção. Usa emojis. Sê conciso.`;
+
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data=await r.json();
+    const text=data.content?.find(b=>b.type==='text')?.text||'Não foi possível obter sugestões.';
+    aiLbl.innerHTML='🤖 Sugestões da IA';
+    aiTxt.innerHTML=text.replace(/\n/g,'<br>');
+  }catch(err){
+    aiLbl.innerHTML='⚠️ Erro';
+    aiTxt.innerHTML='Não foi possível ligar à IA. Verifica a ligação e tenta novamente.';
+  }
+  btn.disabled=false;
+  btn.innerHTML='✨ Pedir novas sugestões';
+}
+</script>
+</body>
+</html>
